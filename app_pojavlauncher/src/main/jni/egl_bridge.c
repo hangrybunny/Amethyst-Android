@@ -149,7 +149,23 @@ void load_vulkan() {
 #endif
     }
     printf("OSMDroid: loading vulkan regularly...\n");
-    void* vulkan_ptr = dlopen("libvulkan.so", RTLD_LAZY | RTLD_LOCAL);
+    // Prefer our Vulkan shim: it advertises VK_EXT_vertex_attribute_divisor for
+    // Minecraft 26.3+ on drivers where the functionality is only exposed through
+    // Vulkan 1.3 core. The shim falls back to the real loader transparently.
+    void* vulkan_ptr = NULL;
+    void* vulkan_shim = dlopen("libvulkanshim.so", RTLD_LAZY | RTLD_LOCAL);
+    if (vulkan_shim != NULL) {
+        int (*shim_ready)(void) = (int (*)(void)) dlsym(vulkan_shim, "pojav_vulkan_shim_ready");
+        if (shim_ready != NULL && shim_ready() != 0) {
+            vulkan_ptr = vulkan_shim;
+            printf("OSMDroid: loaded vulkan shim, ptr=%p\n", vulkan_ptr);
+        } else {
+            dlclose(vulkan_shim);
+        }
+    }
+    if (vulkan_ptr == NULL) {
+        vulkan_ptr = dlopen("libvulkan.so", RTLD_LAZY | RTLD_LOCAL);
+    }
     printf("OSMDroid: loaded vulkan, ptr=%p\n", vulkan_ptr);
     set_vulkan_ptr(vulkan_ptr);
 }

@@ -86,6 +86,16 @@ LOCAL_SRC_FILES := \
     awt_bridge.c
 include $(BUILD_SHARED_LIBRARY)
 
+# Vulkan loader shim: advertises VK_EXT_vertex_attribute_divisor on Vulkan 1.3
+# drivers that only expose the promoted core functionality, which is required
+# for Minecraft 26.3's Vulkan backend to initialise.
+include $(CLEAR_VARS)
+LOCAL_MODULE := vulkanshim
+LOCAL_LDLIBS := -ldl -llog
+LOCAL_SRC_FILES := \
+    vulkan_shim/vulkan_shim.c
+include $(BUILD_SHARED_LIBRARY)
+
 # Helper to get current thread
 # include $(CLEAR_VARS)
 # LOCAL_MODULE := thread64helper
