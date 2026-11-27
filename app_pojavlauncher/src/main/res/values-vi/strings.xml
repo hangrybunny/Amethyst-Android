@@ -7,6 +7,8 @@
     <!-- Login strings -->
     <string name="login_online_username_hint">Tên người dùng</string>
     <string name="login_online_login_label">Đăng nhập</string>
+    <string name="auth_microsoft_account">Tài khoản Microsoft</string>
+    <string name="auth_offline_account">Tài khoản offline</string>
     <!-- Hint -->
     <string name="hint_control_mapping">"Chạm vào bánh răng ở giữa cạnh trên màn hình để mở menu ⚙\nChạm vào nút để tùy chỉnh: sửa, thay đổi kích cỡ, xoá, hoặc đổi gán phím."</string>
     <!-- Warnings -->
@@ -220,10 +222,12 @@
     <string name="folder_fragment_create">Tạo thư mục</string>
     <string name="folder_fragment_select">Chọn thư mục</string>
     <string name="main_login_done">Đăng nhập hoàn tất</string>
+    <string name="local_login_done">Đã tạo tài khoản offline</string>
     <string name="main_add_account">Thêm tài khoản</string>
     <string name="tasks_ongoing">Các tác vụ đang chạy, vui lòng chờ</string>
     <string name="no_saved_accounts">Không có tài khoản đã lưu nào</string>
-    <string name="mc_download_failed">Không thể tải Minecraft! Lỗi này có thể do kết nối mạng kém, tệp được đặt sai vị trí hoặc cố gắng tải Minecraft bằng tài khoản cục bộ, v.v...</string>
+    <string name="mc_download_failed">Không thể tải Minecraft! Lỗi này có thể do kết nối mạng kém hoặc tệp được đặt sai vị trí.</string>
+    <string name="mc_version_not_installed_offline">%1$s hiện chưa được cài đặt. Vui lòng kết nối Internet và thử lại.</string>
     <string name="xerr_unknown">Lỗi API Xbox Live không rõ, mã lỗi: %d</string>
     <string name="xerr_no_account">Có vẻ như bạn chưa có tài khoản Xbox Live. Vui lòng đăng nhập trên https://minecraft.net/ và thử lại.</string>
     <string name="xerr_adult_verification">Tài khoản của bạn cần được xác thực bởi người lớn.</string>
@@ -380,6 +384,9 @@
     <string name="mcl_button_open_directory">Mở thư mục trò chơi</string>
     <string name="local_login_bad_username_title">Tên người dùng không phù hợp</string>
     <string name="local_login_bad_username_text">Tên người dùng phải dài từ 3–16 ký tự và chỉ được chứa chữ cái latin, các số từ 0–9 và dấu gạch dưới.</string>
+    <string name="local_login_username_hint">Tên người chơi offline</string>
+    <string name="local_login_create_account">Tạo tài khoản</string>
+    <string name="local_login_save_failed">Không thể lưu tài khoản. Vui lòng kiểm tra quyền ghi vào thư mục dữ liệu của launcher và thử lại.</string>
     <string name="quick_setting_title">Cài đặt nhanh</string>
     <string name="create_bta_profile">Tạo hồ sơ \"Better than Adventure!\"</string>
     <string name="select_bta_version">Chọn phiên bản \"Better than Adventure!\"</string>

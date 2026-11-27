@@ -8,6 +8,9 @@ import net.kdt.pojavlaunch.*;
 import net.kdt.pojavlaunch.utils.FileUtils;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
+
 import com.google.gson.*;
 import android.graphics.Bitmap;
 import android.util.Base64;
@@ -51,6 +54,22 @@ public class MinecraftAccount {
 
     public boolean isDemo(){
         return username.startsWith("Demo.");
+    }
+
+    /**
+     * Build the UUID Minecraft uses for a given name when it is playing offline.
+     * Deriving it from the username keeps the player data of every offline account separate.
+     */
+    public static String generateOfflineUuid(String username){
+        return UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes(StandardCharsets.UTF_8)).toString();
+    }
+
+    /** Create a new account that can be used without any Microsoft/Xbox Live authentication */
+    public static MinecraftAccount createOffline(String username){
+        MinecraftAccount account = new MinecraftAccount();
+        account.username = username;
+        account.profileId = generateOfflineUuid(username);
+        return account;
     }
     
     public void updateSkinFace() {

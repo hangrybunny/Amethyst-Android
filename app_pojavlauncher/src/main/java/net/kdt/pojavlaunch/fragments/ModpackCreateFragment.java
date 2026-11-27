@@ -1,8 +1,5 @@
 package net.kdt.pojavlaunch.fragments;
 
-import static net.kdt.pojavlaunch.Tools.hasNoOnlineProfileDialog;
-import static net.kdt.pojavlaunch.Tools.hasOnlineProfile;
-
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
@@ -47,8 +44,10 @@ public class ModpackCreateFragment extends Fragment {
     }
 
     private void tryInstall(Class<? extends Fragment> fragmentClass, String tag){
-        if(!hasOnlineProfile()){
-            hasNoOnlineProfileDialog(requireActivity());
+        // Browsing and installing modpacks only requires an internet connection: offline
+        // accounts can do it as well. Demo profiles, however, can't run them.
+        if(Tools.isDemoProfile(requireContext())){
+            Tools.dialog(requireContext(), getString(R.string.demo_unsupported), getString(R.string.change_account));
         } else {
             Tools.swapFragment(requireActivity(), fragmentClass, tag, null);
         }

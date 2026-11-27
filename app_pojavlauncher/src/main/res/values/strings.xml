@@ -10,6 +10,8 @@
     <!-- Login strings -->
     <string name="login_online_username_hint">Username</string>
     <string name="login_online_login_label">Login</string>
+    <string name="auth_microsoft_account">Microsoft account</string>
+    <string name="auth_offline_account">Offline account</string>
 
     <!-- Hint -->
     <string name="hint_control_mapping">"Touch the top center cogwheel to open the context menu ⚙\nTap a button to customize: edit, resize, remove, or change its keybinds."</string>
@@ -257,10 +259,12 @@
     <string name="folder_fragment_create">Create folder</string>
     <string name="folder_fragment_select">Select folder</string>
     <string name="main_login_done">Login done</string>
+    <string name="local_login_done">Offline account created</string>
     <string name="main_add_account">Add account</string>
     <string name="tasks_ongoing">Tasks are in progress, please wait</string>
     <string name="no_saved_accounts">No saved accounts</string>
-    <string name="mc_download_failed">Failed to download Minecraft! This could be due to bad network connection, incorrectly placed files, trying to download Minecraft from a Local account, etc..</string>
+    <string name="mc_download_failed">Failed to download Minecraft! This could be due to a bad network connection or incorrectly placed files.</string>
+    <string name="mc_version_not_installed_offline">%1$s is not currently installed. Please connect to the internet and try again.</string>
     <string name="xerr_unknown">Unknown Xbox Live API error %d</string>
     <string name="xerr_no_account">You don\'t seem to have an Xbox Live account. Please log in once on https://minecraft.net/ and try again.</string>
     <string name="xerr_adult_verification">An adult needs to verify your account.</string>
@@ -432,6 +436,9 @@
     <string name="discord_invite" translatable="false">https://discord.gg/5ptqkyZxEy</string>
     <string name="local_login_bad_username_title">Unsuitable username</string>
     <string name="local_login_bad_username_text">The username must be between 3–16 characters long, and must only contain latin letters, numbers 0–9 and underscores.</string>
+    <string name="local_login_username_hint">Offline username</string>
+    <string name="local_login_create_account">Create account</string>
+    <string name="local_login_save_failed">Could not save the account. Please check that the launcher can write to its data folder and try again.</string>
     <string name="quick_setting_title">Quick settings</string>
     <string name="create_bta_profile">Create \"Better than Adventure!\" profile</string>
     <string name="select_bta_version">Select \"Better than Adventure!\" version</string>

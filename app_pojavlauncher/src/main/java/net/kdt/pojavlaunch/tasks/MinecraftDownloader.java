@@ -61,7 +61,6 @@ public class MinecraftDownloader {
 
     private static final ThreadLocal<byte[]> sThreadLocalDownloadBuffer = new ThreadLocal<>();
 
-    private boolean isLocalProfile = false;
     private boolean isOnline;
 
     /**
@@ -75,18 +74,22 @@ public class MinecraftDownloader {
                       @NonNull String realVersion,
                       @NonNull AsyncMinecraftDownloader.DoneListener listener) {
         if(activity != null){
-            isLocalProfile = Tools.isLocalProfile(activity);
             isOnline = Tools.isOnline(activity);
             Tools.switchDemo(Tools.isDemoProfile(activity));
 
         } else {
-            isLocalProfile = true;
-            Tools.switchDemo(true);
+            // Without an Activity we can't drive the JRE bootstrap, so only allow launching
+            // a version that is already installed instead of downloading it.
+            isOnline = false;
+            Tools.switchDemo(false);
         }
 
         sExecutorService.execute(() -> {
             try {
-                if(isLocalProfile || !isOnline) {
+                // Every account type, including offline accounts, may download the game as long
+                // as a connection is available. When offline, only already installed versions
+                // can be launched.
+                if(!isOnline) {
                     String versionMessage = realVersion; // Use provided version unless we find its a modded instance
 
                     // See if provided version is a modded version and if that version depends on another jar, check for presence of both jar's .json.
@@ -105,8 +108,10 @@ public class MinecraftDownloader {
 
                         listener.onDownloadDone();
                     } catch (Exception e) {
-                        String tryagain = !isOnline ? "Please ensure you have an internet connection" : "Please try again on your Microsoft Account";
-                        Tools.showErrorRemote(versionMessage + " is not currently installed. "+ tryagain, e);
+                        String notInstalledMessage = activity == null ?
+                                versionMessage + " is not currently installed, please connect to the internet" :
+                                activity.getString(R.string.mc_version_not_installed_offline, versionMessage);
+                        Tools.showErrorRemote(notInstalledMessage, e);
                     }
                 }else {
                 downloadGame(activity, version, realVersion);

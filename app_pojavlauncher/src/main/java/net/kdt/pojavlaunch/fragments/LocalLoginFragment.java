@@ -1,7 +1,5 @@
 package net.kdt.pojavlaunch.fragments;
 
-import static net.kdt.pojavlaunch.Tools.hasOnlineProfile;
-
 import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
@@ -20,6 +18,11 @@ import java.io.File;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Fragment used to create an offline ("local") account.
+ * Such an account doesn't need any Microsoft authentication, and can therefore
+ * be used on a fresh launcher install without ever logging into Minecraft.
+ */
 public class LocalLoginFragment extends Fragment {
     public static final String TAG = "LOCAL_LOGIN_FRAGMENT";
 
@@ -33,10 +36,6 @@ public class LocalLoginFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        // This is overkill but meh
-        if (!hasOnlineProfile()){
-            Tools.swapFragment(requireActivity(), MainMenuFragment.class, MainMenuFragment.TAG, null);
-        }
         mUsernameEditText = view.findViewById(R.id.login_edit_email);
         view.findViewById(R.id.login_button).setOnClickListener(v -> {
             if(!checkEditText()) {
@@ -45,18 +44,22 @@ public class LocalLoginFragment extends Fragment {
                 return;
             }
 
-            ExtraCore.setValue(ExtraConstants.MOJANG_LOGIN_TODO, new String[]{
-                    mUsernameEditText.getText().toString(), "" });
+            String username = mUsernameEditText.getText().toString().trim();
+            ExtraCore.setValue(ExtraConstants.MOJANG_LOGIN_TODO, new String[]{ username, "" });
 
-            Tools.swapFragment(requireActivity(), MainMenuFragment.class, MainMenuFragment.TAG, null);
+            // The account has been added to the account spinner, go back to the main menu.
+            // If the account file couldn't be written, stay here so that the user can retry.
+            if (new File(Tools.DIR_ACCOUNT_NEW + "/" + username + ".json").exists()) {
+                Tools.backToMainMenu(requireActivity());
+            }
         });
     }
 
 
-    /** @return Whether the mail (and password) text are eligible to make an auth request  */
+    /** @return Whether the username text is eligible to create a local account */
     private boolean checkEditText(){
 
-        String text = mUsernameEditText.getText().toString();
+        String text = mUsernameEditText.getText().toString().trim();
 
         Matcher matcher = mUsernameValidationPattern.matcher(text);
         return !(text.isEmpty()

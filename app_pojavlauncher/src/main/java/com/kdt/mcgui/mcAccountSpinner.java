@@ -92,7 +92,9 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
     };
 
     private final DoneListener mDoneListener = account -> {
-        Toast.makeText(getContext(), R.string.main_login_done, Toast.LENGTH_SHORT).show();
+        Toast.makeText(getContext(),
+                account.isLocal() ? R.string.local_login_done : R.string.main_login_done,
+                Toast.LENGTH_SHORT).show();
 
         // Check if the account being added is not one that is already existing
         // Like login twice on the same mc account...
@@ -131,15 +133,17 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
         return false;
     };
 
-    /* Triggered when we need to perform mojang login */
+    /* Triggered when we need to add a local/offline account */
     private final ExtraListener<String[]> mMojangLoginListener = (key, value) -> {
-        if(value[1].isEmpty()){ // Test mode
-            MinecraftAccount account = new MinecraftAccount();
-            account.username = value[0];
+        if(value[1].isEmpty()){ // Local account creation, no authentication involved
+            MinecraftAccount account = MinecraftAccount.createOffline(value[0]);
             try {
                 account.save();
             }catch (IOException e){
                 Log.e("McAccountSpinner", "Failed to save the account : " + e);
+                Context context = getContext();
+                Tools.showError(context, context.getString(R.string.local_login_save_failed), e);
+                return false;
             }
 
             mDoneListener.onLoginDone(account);

@@ -24,7 +24,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/login_online_username_hint"
+        android:text="@string/local_login_username_hint"
 
         app:layout_constraintBottom_toTopOf="@+id/login_edit_email"
         app:layout_constraintStart_toStartOf="@+id/login_edit_email" />
@@ -39,7 +39,9 @@
 
         android:layout_marginTop="@dimen/_60sdp"
         android:imeOptions="flagNoExtractUi"
-        android:inputType="textEmailAddress"
+        android:inputType="textVisiblePassword"
+        android:maxLength="16"
+        android:maxLines="1"
         android:textSize="@dimen/_16ssp"
 
         app:layout_constraintEnd_toEndOf="@+id/login_menu"
@@ -53,8 +55,7 @@
         android:layout_height="@dimen/_42sdp"
         android:layout_marginHorizontal="@dimen/_25sdp"
         android:layout_marginTop="@dimen/padding_heavy"
-        android:onClick="loginMC"
-        android:text="@string/login_online_login_label"
+        android:text="@string/local_login_create_account"
 
         android:textColor="@android:color/white"
         app:layout_constraintEnd_toEndOf="parent"
